@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef PaymentResultPayload = Map<String, String>;
 
@@ -43,7 +42,8 @@ class PaymentResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PaymentResultPayload payload = Get.arguments as PaymentResultPayload;
+    PaymentResultPayload payload =
+        ModalRoute.of(context)!.settings.arguments as PaymentResultPayload;
     bool isSuccessed = payload.isSuccessed;
     String message;
     IconData icon;
@@ -155,7 +155,9 @@ class PaymentResult extends StatelessWidget {
             ElevatedButton.icon(
               icon: Icon(Icons.arrow_back),
               onPressed: () {
-                Get.offAllNamed('/');
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil('/', (_) => false);
               },
               label: Text(
                 '돌아가기',

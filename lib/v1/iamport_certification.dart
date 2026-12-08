@@ -1,10 +1,9 @@
 import 'dart:convert';
 import 'dart:core';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:portone_flutter/v1/model/certification_data.dart';
 import 'package:portone_flutter/v1/model/iamport_validation.dart';
 import 'package:portone_flutter/v1/model/url_data.dart';

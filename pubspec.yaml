@@ -14,6 +14,7 @@ dependencies:
   app_links: ^7.0.0
   json_annotation: ^4.11.0
   flutter_inappwebview: ^6.1.5
+  material_ui: ^1.0.0
 
 dev_dependencies:
   flutter_test:

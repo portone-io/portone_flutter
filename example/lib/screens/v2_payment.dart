@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v2/portone_payment.dart';
 import 'package:portone_flutter/v2/model/request/payment_request.dart';
 import 'package:portone_flutter/v2/model/response/payment_response.dart';
@@ -7,7 +6,9 @@ import 'package:portone_flutter/v2/model/response/payment_response.dart';
 class V2Payment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    PaymentRequest data = Get.arguments['data'] as PaymentRequest;
+    final arguments =
+        ModalRoute.of(context)!.settings.arguments as Map<String, Object?>;
+    PaymentRequest data = arguments['data'] as PaymentRequest;
 
     return PortonePayment(
       appBar: AppBar(
@@ -18,7 +19,7 @@ class V2Payment extends StatelessWidget {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -36,7 +37,10 @@ class V2Payment extends StatelessWidget {
       ),
       data: data,
       callback: (PaymentResponse response) {
-        Get.offNamed('/v2-payment-result', arguments: response);
+        if (!context.mounted) return;
+        Navigator.of(
+          context,
+        ).pushReplacementNamed('/v2-payment-result', arguments: response);
       },
     );
   }

@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v1/iamport_payment.dart';
 import 'package:portone_flutter/v1/model/payment_data.dart';
 
 class Payment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    String userCode = Get.arguments['userCode'] as String;
-    PaymentData data = Get.arguments['data'] as PaymentData;
+    final arguments =
+        ModalRoute.of(context)!.settings.arguments as Map<String, Object?>;
+    String userCode = arguments['userCode'] as String;
+    PaymentData data = arguments['data'] as PaymentData;
 
     return IamportPayment(
       appBar: AppBar(
@@ -18,7 +19,7 @@ class Payment extends StatelessWidget {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -37,7 +38,10 @@ class Payment extends StatelessWidget {
       userCode: userCode,
       data: data,
       callback: (Map<String, String> result) {
-        Get.offNamed('/payment-result', arguments: result);
+        if (!context.mounted) return;
+        Navigator.of(
+          context,
+        ).pushReplacementNamed('/payment-result', arguments: result);
       },
     );
   }

@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v2/model/request/identity_verification_request.dart';
 
 class V2IdentityVerificationTest extends StatefulWidget {
@@ -27,7 +26,7 @@ class _V2IdentityVerificationTestState
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -86,7 +85,7 @@ class _V2IdentityVerificationTestState
                             identityVerificationId: identityVerificationId,
                           );
 
-                      Get.toNamed(
+                      Navigator.of(context).pushNamed(
                         '/v2-identity-verification',
                         arguments: {'data': data, 'appScheme': appScheme},
                       );

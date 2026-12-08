@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
 import 'package:portone_flutter_example/screens/certification.dart';
 import 'package:portone_flutter_example/screens/certification_result.dart';
 import 'package:portone_flutter_example/screens/certification_test.dart';
@@ -37,36 +36,25 @@ class _IamportAppState extends State<IamportApp> {
     );
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
-    return GetMaterialApp(
+    return MaterialApp(
       initialRoute: '/',
       theme: ThemeData(primaryColor: primaryColor),
-      getPages: [
-        GetPage(name: '/', page: () => Home()),
-        GetPage(name: '/payment-test', page: () => PaymentTest()),
-        GetPage(name: '/payment', page: () => Payment()),
-        GetPage(name: '/payment-result', page: () => PaymentResult()),
-        GetPage(name: '/certification-test', page: () => CertificationTest()),
-        GetPage(name: '/certification', page: () => Certification()),
-        GetPage(
-          name: '/certification-result',
-          page: () => CertificationResult(),
-        ),
-        GetPage(name: '/v2-payment-test', page: () => V2PaymentTest()),
-        GetPage(name: '/v2-payment', page: () => V2Payment()),
-        GetPage(name: '/v2-payment-result', page: () => V2PaymentResult()),
-        GetPage(
-          name: '/v2-identity-verification-test',
-          page: () => V2IdentityVerificationTest(),
-        ),
-        GetPage(
-          name: '/v2-identity-verification',
-          page: () => V2IdentityVerification(),
-        ),
-        GetPage(
-          name: '/v2-identity-verification-result',
-          page: () => V2IdentityVerificationResult(),
-        ),
-      ],
+      routes: {
+        '/': (_) => Home(),
+        '/payment-test': (_) => PaymentTest(),
+        '/payment': (_) => Payment(),
+        '/payment-result': (_) => PaymentResult(),
+        '/certification-test': (_) => CertificationTest(),
+        '/certification': (_) => Certification(),
+        '/certification-result': (_) => CertificationResult(),
+        '/v2-payment-test': (_) => V2PaymentTest(),
+        '/v2-payment': (_) => V2Payment(),
+        '/v2-payment-result': (_) => V2PaymentResult(),
+        '/v2-identity-verification-test': (_) => V2IdentityVerificationTest(),
+        '/v2-identity-verification': (_) => V2IdentityVerification(),
+        '/v2-identity-verification-result': (_) =>
+            V2IdentityVerificationResult(),
+      },
     );
   }
 }
