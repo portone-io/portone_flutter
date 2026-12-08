@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v1/model/certification_data.dart';
 import 'package:portone_flutter_example/model/carrier.dart';
 import 'package:portone_flutter/v1/model/url_data.dart';
@@ -31,7 +30,7 @@ class _CertificationTestState extends State<CertificationTest> {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -178,7 +177,7 @@ class _CertificationTestState extends State<CertificationTest> {
                         }
                       }
 
-                      Get.toNamed(
+                      Navigator.of(context).pushNamed(
                         '/certification',
                         arguments: {'userCode': userCode, 'data': data},
                       );

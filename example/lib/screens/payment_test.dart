@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v1/model/payment_data.dart';
 import 'package:portone_flutter/v1/model/pg/naver/naver_pay_products.dart';
 import 'package:portone_flutter/v1/model/pg/kcp/kcp_products.dart';
@@ -41,7 +40,7 @@ class _PaymentTestState extends State<PaymentTest> {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -320,7 +319,7 @@ class _PaymentTestState extends State<PaymentTest> {
                       data.period = {'from': '20230101', 'to': '20231231'};
 
                       data.popup = false;
-                      Get.toNamed(
+                      Navigator.of(context).pushNamed(
                         '/payment',
                         arguments: {'userCode': userCode, 'data': data},
                       );

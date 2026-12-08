@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CertificationResult extends StatelessWidget {
   static const Color successColor = Color(0xff52c41a);
@@ -7,7 +6,8 @@ class CertificationResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Map<String, String> result = Get.arguments as Map<String, String>;
+    Map<String, String> result =
+        ModalRoute.of(context)!.settings.arguments as Map<String, String>;
     String message;
     IconData icon;
     Color color;
@@ -94,7 +94,9 @@ class CertificationResult extends StatelessWidget {
             ElevatedButton.icon(
               icon: Icon(Icons.arrow_back),
               onPressed: () {
-                Get.offAllNamed('/');
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil('/', (_) => false);
               },
               label: Text(
                 '돌아가기',

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:portone_flutter/src/material_localizations.dart';
 import 'package:portone_flutter/v1/widget/iamport_webview.dart';
 
 class IamportError extends StatelessWidget {
@@ -18,7 +19,7 @@ class IamportError extends StatelessWidget {
       actionText = '결제';
     }
 
-    return Scaffold(
+    final view = Scaffold(
       appBar: AppBar(
         title: Text('포트원 V1 $actionText 결과'),
         centerTitle: true,
@@ -73,5 +74,6 @@ class IamportError extends StatelessWidget {
         ),
       ),
     );
+    return withPortOneMaterialLocalizations(context, view);
   }
 }

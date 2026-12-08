@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:portone_flutter/v2/model/request/identity_verification_request.dart';
 import 'package:portone_flutter/v2/model/response/identity_verification_response.dart';
