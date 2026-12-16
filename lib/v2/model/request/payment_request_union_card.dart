@@ -66,6 +66,14 @@ class PaymentRequestUnionCard {
   /// **카드 포인트 사용 설정**
   final bool? useCardPoint;
 
+  /// **카드 포인트 전용 결제창 호출 여부**
+  ///
+  /// `true`로 설정하면 카드 포인트 전용 결제창을 바로 호출합니다.
+  /// 카드 결제 중에 포인트를 함께 사용하도록 하는 `useCardPoint`와는 다른 옵션입니다.
+  ///
+  /// 현재 KG이니시스만 지원하며, KG이니시스의 카드통합포인트 결제창을 바로 호출합니다.
+  final bool? useCardPointOnly;
+
   /// **앱 카드만 허용할지 여부**
   final bool? useAppCardOnly;
 
@@ -85,6 +93,7 @@ class PaymentRequestUnionCard {
     this.useFreeInterestFromMall,
     this.installment,
     this.useCardPoint,
+    this.useCardPointOnly,
     this.useAppCardOnly,
     this.useInstallment,
     this.cardPromotion,
@@ -98,6 +107,7 @@ class PaymentRequestUnionCard {
       'useFreeInterestFromMall': useFreeInterestFromMall!,
     if (installment != null) 'installment': installment!.toJson(),
     if (useCardPoint != null) 'useCardPoint': useCardPoint!,
+    if (useCardPointOnly != null) 'useCardPointOnly': useCardPointOnly!,
     if (useAppCardOnly != null) 'useAppCardOnly': useAppCardOnly!,
     if (useInstallment != null) 'useInstallment': useInstallment!,
     if (cardPromotion != null) 'cardPromotion': cardPromotion!.toJson(),
