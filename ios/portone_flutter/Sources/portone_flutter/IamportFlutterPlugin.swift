@@ -1,10 +1,10 @@
 import Flutter
 import UIKit
 
-public class SwiftIamportFlutterPlugin: NSObject, FlutterPlugin {
+public class IamportFlutterPlugin: NSObject, FlutterPlugin {
   public static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(name: "portone_flutter", binaryMessenger: registrar.messenger())
-    let instance = SwiftIamportFlutterPlugin()
+    let instance = IamportFlutterPlugin()
     registrar.addMethodCallDelegate(instance, channel: channel)
   }
 
