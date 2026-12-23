@@ -1,5 +1,11 @@
 # portone_flutter
 
+## 1.2.0
+
+### Minor Changes
+
+- [#208](https://github.com/portone-io/portone_flutter/pull/208) [`d526c67`](https://github.com/portone-io/portone_flutter/commit/d526c672afa0b5add96bff998aea2eaf5ee5c721) Thanks [@CirnoV](https://github.com/CirnoV)! - `@portone/browser-sdk` v0.2.3 소스 스키마에 따라 타입을 동기화합니다.
+
 ## 1.1.1
 
 ### Patch Changes
