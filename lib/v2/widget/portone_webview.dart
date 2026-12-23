@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/src/keyboard_reveal_script.dart';
+import 'package:portone_flutter/src/material_localizations.dart';
 import 'package:portone_flutter/src/subframe_navigation.dart';
 import 'package:portone_flutter/v1/model/iamport_url.dart';
 
@@ -56,7 +57,7 @@ class _PortoneWebViewState extends State<PortoneWebView> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    final view = PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
@@ -140,5 +141,6 @@ class _PortoneWebViewState extends State<PortoneWebView> {
         ),
       ),
     );
+    return withPortOneMaterialLocalizations(context, view);
   }
 }

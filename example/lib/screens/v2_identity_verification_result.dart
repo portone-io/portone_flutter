@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v2/model/response/identity_verification_response.dart';
 
 class V2IdentityVerificationResult extends StatelessWidget {
@@ -9,7 +8,8 @@ class V2IdentityVerificationResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     IdentityVerificationResponse response =
-        Get.arguments as IdentityVerificationResponse;
+        ModalRoute.of(context)!.settings.arguments
+            as IdentityVerificationResponse;
     bool isSuccess = response.code == null;
     String message;
     IconData icon;
@@ -64,7 +64,9 @@ class V2IdentityVerificationResult extends StatelessWidget {
             ElevatedButton.icon(
               icon: Icon(Icons.arrow_back),
               onPressed: () {
-                Get.offAllNamed('/');
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil('/', (_) => false);
               },
               label: Text(
                 '돌아가기',

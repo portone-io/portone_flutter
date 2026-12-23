@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v2/portone_identity_verification.dart';
 import 'package:portone_flutter/v2/model/request/identity_verification_request.dart';
 import 'package:portone_flutter/v2/model/response/identity_verification_response.dart';
@@ -7,9 +6,11 @@ import 'package:portone_flutter/v2/model/response/identity_verification_response
 class V2IdentityVerification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final arguments =
+        ModalRoute.of(context)!.settings.arguments as Map<String, Object?>;
     IdentityVerificationRequest data =
-        Get.arguments['data'] as IdentityVerificationRequest;
-    String appScheme = Get.arguments['appScheme'] as String? ?? 'portone';
+        arguments['data'] as IdentityVerificationRequest;
+    String appScheme = arguments['appScheme'] as String? ?? 'portone';
 
     return PortoneIdentityVerification(
       appBar: AppBar(
@@ -20,7 +21,7 @@ class V2IdentityVerification extends StatelessWidget {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -39,7 +40,11 @@ class V2IdentityVerification extends StatelessWidget {
       data: data,
       appScheme: appScheme,
       callback: (IdentityVerificationResponse response) {
-        Get.offNamed('/v2-identity-verification-result', arguments: response);
+        if (!context.mounted) return;
+        Navigator.of(context).pushReplacementNamed(
+          '/v2-identity-verification-result',
+          arguments: response,
+        );
       },
     );
   }

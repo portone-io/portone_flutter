@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v2/model/request/payment_request.dart';
 import 'package:portone_flutter/v2/model/entity/payment_pay_method.dart';
 import 'package:portone_flutter/v2/model/entity/currency.dart';
@@ -34,7 +33,7 @@ class _V2PaymentTestState extends State<V2PaymentTest> {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios),
           onPressed: () {
-            Get.back();
+            Navigator.of(context).pop();
           },
         ),
       ),
@@ -174,7 +173,9 @@ class _V2PaymentTestState extends State<V2PaymentTest> {
                         customer: customer,
                       );
 
-                      Get.toNamed('/v2-payment', arguments: {'data': data});
+                      Navigator.of(
+                        context,
+                      ).pushNamed('/v2-payment', arguments: {'data': data});
                     }
                   },
                   child: Text(

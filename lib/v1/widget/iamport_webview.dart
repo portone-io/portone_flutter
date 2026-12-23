@@ -4,7 +4,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:portone_flutter/src/material_localizations.dart';
 import 'package:portone_flutter/src/keyboard_reveal_script.dart';
 import 'package:portone_flutter/src/subframe_navigation.dart';
 import 'package:portone_flutter/v1/model/iamport_url.dart';
@@ -76,7 +77,7 @@ class _IamportWebViewState extends State<IamportWebView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final view = Scaffold(
       appBar: widget.appBar,
       body: SafeArea(
         child: IndexedStack(
@@ -163,5 +164,6 @@ class _IamportWebViewState extends State<IamportWebView> {
         ),
       ),
     );
+    return withPortOneMaterialLocalizations(context, view);
   }
 }

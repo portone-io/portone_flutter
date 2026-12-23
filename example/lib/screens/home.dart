@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Home extends StatefulWidget {
   @override
@@ -98,7 +97,7 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         onPressed: () {
-                          Get.toNamed('/payment-test');
+                          Navigator.of(context).pushNamed('/payment-test');
                         },
                       ),
                     ),
@@ -123,7 +122,9 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         onPressed: () {
-                          Get.toNamed('/certification-test');
+                          Navigator.of(
+                            context,
+                          ).pushNamed('/certification-test');
                         },
                       ),
                     ),
@@ -191,7 +192,7 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         onPressed: () {
-                          Get.toNamed('/v2-payment-test');
+                          Navigator.of(context).pushNamed('/v2-payment-test');
                         },
                       ),
                     ),
@@ -217,7 +218,9 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         onPressed: () {
-                          Get.toNamed('/v2-identity-verification-test');
+                          Navigator.of(
+                            context,
+                          ).pushNamed('/v2-identity-verification-test');
                         },
                       ),
                     ),

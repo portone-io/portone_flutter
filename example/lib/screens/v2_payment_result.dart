@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portone_flutter/v2/model/response/payment_response.dart';
 
 class V2PaymentResult extends StatelessWidget {
@@ -8,7 +7,8 @@ class V2PaymentResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    PaymentResponse response = Get.arguments as PaymentResponse;
+    PaymentResponse response =
+        ModalRoute.of(context)!.settings.arguments as PaymentResponse;
     bool isSuccess = response.code == null;
     String message;
     IconData icon;
@@ -57,7 +57,9 @@ class V2PaymentResult extends StatelessWidget {
             ElevatedButton.icon(
               icon: Icon(Icons.arrow_back),
               onPressed: () {
-                Get.offAllNamed('/');
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil('/', (_) => false);
               },
               label: Text(
                 '돌아가기',
