@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:portone_flutter/src/browser_sdk.dart';
 import 'package:portone_flutter/v2/model/request/identity_verification_request.dart';
 import 'package:portone_flutter/v2/model/response/identity_verification_response.dart';
 import 'package:portone_flutter/v2/widget/portone_webview.dart';
@@ -34,13 +35,28 @@ class PortoneIdentityVerification extends StatelessWidget {
     json['forceRedirect'] = true;
     final params = jsonEncode(json);
 
+    void onError(String message, [String code = 'SDK_ERROR']) {
+      callback(
+        IdentityVerificationResponse(
+          transactionType: 'IDENTITY_VERIFICATION',
+          identityVerificationId: data.identityVerificationId,
+          identityVerificationTxId: '',
+          code: code,
+          message: message,
+        ),
+      );
+    }
+
     return PortoneWebView(
       appBar: appBar,
       initialChild: initialChild,
       gestureRecognizers: gestureRecognizers,
       redirectUrl: redirectUrl,
       executeJS: (InAppWebViewController controller) {
-        controller.evaluateJavascript(
+        BrowserSdk.v2.execute(
+          controller,
+          onLoadError: () =>
+              onError(browserSdkLoadErrorMessage, browserSdkLoadErrorCode),
           source:
               '''
           PortOne.requestIdentityVerification($params)
@@ -51,17 +67,7 @@ class PortoneIdentityVerification extends StatelessWidget {
       onComplete: (Map<String, dynamic> responseData) {
         callback(IdentityVerificationResponse.fromJson(responseData));
       },
-      onError: (String message) {
-        callback(
-          IdentityVerificationResponse(
-            transactionType: 'IDENTITY_VERIFICATION',
-            identityVerificationId: data.identityVerificationId,
-            identityVerificationTxId: '',
-            code: 'SDK_ERROR',
-            message: message,
-          ),
-        );
-      },
+      onError: onError,
     );
   }
 }
