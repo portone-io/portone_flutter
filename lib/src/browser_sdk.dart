@@ -1,6 +1,6 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-const browserSdkLoadErrorCode = 'BrowserSdkLoadFailed';
+const browserSdkLoadErrorCode = 'SdkLoadFailed';
 const browserSdkLoadErrorMessage = '포트원 브라우저 SDK를 불러오지 못했습니다.';
 
 Map<String, String> v1LoadError(String? merchantUid) => {
