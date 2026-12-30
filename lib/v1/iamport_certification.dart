@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:portone_flutter/src/browser_sdk.dart';
 import 'package:portone_flutter/v1/model/certification_data.dart';
 import 'package:portone_flutter/v1/model/iamport_validation.dart';
 import 'package:portone_flutter/v1/model/url_data.dart';
@@ -59,7 +60,9 @@ class IamportCertification extends StatelessWidget {
         gestureRecognizers: this.gestureRecognizers,
         customUserAgent: this.customUserAgent,
         executeJS: (InAppWebViewController controller) {
-          controller.evaluateJavascript(
+          BrowserSdk.v1.execute(
+            controller,
+            onLoadError: () => callback(v1LoadError(data.merchantUid)),
             source:
                 '''
             $init
